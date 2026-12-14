@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1020">
+  <meta name="description" content="Extrae éter, construye tu isla flotante y enciende su faro. Un juego incremental de fantasía que guarda tu partida en el navegador.">
+  <title>Isla Éter · El faro celeste</title>
+  <link rel="icon" href="assets/cristal.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="motor.js" defer></script>
+  <script src="juego.js" defer></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <h1><span class="sprite art0" aria-hidden="true"></span>Isla <span>Éter</span></h1>
+      <nav aria-label="Menú del juego">
+        <button id="achievements" aria-label="Logros" title="Logros"><i data-icon="trophy"></i><span>Logros</span><em hidden></em></button>
+        <button id="stats" aria-label="Estadísticas" title="Estadísticas"><i data-icon="stats"></i><span>Estadísticas</span></button>
+        <span class="divider"></span>
+        <button class="square" id="sound" aria-label="Silenciar" title="Silenciar"><i data-icon="volume"></i></button>
+        <button class="square" id="settings" title="Ajustes" aria-label="Ajustes"><i data-icon="gear"></i></button>
+      </nav>
+    </header>
+    <main>
+      <section id="island" aria-label="Isla flotante">
+        <div class="scene">
+          <div class="skyart" aria-hidden="true">
+            <div class="beacon"></div>
+            <div class="aura"></div>
+            <div class="bloom"></div>
+            <div id="fireflies"></div>
+            <div id="residents"></div>
+          </div>
+          <div class="hud">
+            <div class="amount"><span class="gem"></span><strong id="balance">0</strong><span>Éter</span></div>
+            <div class="rates">
+              <span><i data-icon="pointer"></i><b id="tapValue">+1</b> por toque</span>
+              <span><i data-icon="bolt"></i><b id="autoValue">0</b> por segundo</span>
+            </div>
+          </div>
+          <button id="crystal" class="mine" aria-label="Extraer éter del cristal. Mantén pulsado para repetir.">
+            <span class="floating"><span class="jewel"></span></span>
+            <span class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="action">
+            <button class="mine" id="extract"><i data-icon="pointer"></i>Extraer éter</button>
+            <div class="hint">Mantén pulsado para extraer</div>
+          </div>
+          <div id="particles" aria-hidden="true"></div>
+          <button id="comet" hidden aria-label="Capturar cometa. Triplica toda la producción durante 12 segundos"><i data-icon="comet"></i>×3</button>
+          <div id="boost" hidden></div>
+        </div>
+        <button id="mission" title="Ver el camino al faro">
+          <span class="sprite art7"></span>
+          <span class="mission-body">
+            <span class="mission-label" id="stage">Objetivo 1 de 5</span>
+            <span class="mission-line"><strong id="goalName">Despierta la isla</strong><span class="fraction"><b id="progress">0</b> / <span id="target">100</span> <span class="gem"></span></span></span>
+            <span class="track"><span id="bar"></span></span>
+          </span>
+          <i data-icon="next"></i>
+        </button>
+      </section>
+      <section id="shop" aria-label="Tienda">
+        <div class="store-top">
+          <h2><i data-icon="bag"></i>Tienda</h2>
+          <div id="quantities" role="group" aria-label="Cantidad de productores por compra">
+            <button data-q="1" aria-pressed="true">×1</button>
+            <button data-q="10" aria-pressed="false">×10</button>
+            <button data-q="max" aria-pressed="false" title="Comprar el máximo posible">Máx.</button>
+          </div>
+          <span id="upgradeCount" hidden></span>
+        </div>
+        <div class="tabs" role="group" aria-label="Categoría de tienda">
+          <button aria-pressed="true" id="producers"><i data-icon="boxes"></i>Productores</button>
+          <button aria-pressed="false" id="upgrades"><i data-icon="sparkle"></i>Mejoras<em hidden></em></button>
+        </div>
+        <div class="items" id="productive"></div>
+        <div class="items" id="enhancements" hidden></div>
+      </section>
+    </main>
+    <footer>
+      <button id="save"><i data-icon="cloud"></i><span id="saveLabel">Guardado automático</span></button>
+      <button id="help"><i data-icon="help"></i>Cómo jugar</button>
+    </footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="dialog" aria-labelledby="modalHeading">
+    <div class="dialog-head">
+      <h2 id="modalHeading"></h2>
+      <button class="square" id="close" aria-label="Cerrar"><i data-icon="close"></i></button>
+    </div>
+    <div id="panel"></div>
+  </dialog>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <noscript>Activa JavaScript para jugar a Isla Éter.</noscript>
+</body>
+</html>
